@@ -56,7 +56,7 @@ class EntsoEDataParser:
         """Parse time from point"""
         position_element = point.find(self.with_xml_namespace('position'))
         position = int(position_element.text)
-        current_time = start_time + timedelta(hours=position-1)
+        current_time = start_time + timedelta(minutes=15 * (position-1))
         return current_time
 
     def price_to_cents_kwh(self, price_mwh):
